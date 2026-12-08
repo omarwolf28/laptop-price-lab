@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Estimate a laptop price and explore Team 3’s neural network experiments."><title>Laptop Price Lab · Team 3</title><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script></head>
+<body>
+<header><div class="wrap head"><a class="brand" href="#top"><span class="mark">LP</span> Laptop Price Lab</a><nav aria-label="Main navigation"><a href="#estimate">Estimator</a><a href="#analysis">Data analysis</a><a href="#models">Models</a></nav></div></header>
+<main id="top" class="wrap">
+<section class="intro"><div><p class="eyebrow">TEAM 3 / NEURAL NETWORKS</p><h1>What’s this laptop <em>worth?</em></h1><p>Enter a configuration to estimate its price in euros, then explore the data and experiments behind the prediction.</p></div><div class="metrics"><div><strong>1,303</strong><span>Raw listings</span></div><div><strong>1,252</strong><span>Clean configurations</span></div><div><strong id="hero-mae">€195.02</strong><span>Selected model test MAE</span></div></div></section>
+<section class="estimator" id="estimate">
+<div class="panel input-panel"><div class="section-head"><div><p class="eyebrow">ESTIMATOR</p><h2>Laptop specifications</h2></div><button class="secondary" type="button" id="example">Load project example</button></div>
+<form id="specs">
+<div class="fields" id="fields"></div>
+<div class="flags"><label><input name="IPS" type="checkbox" checked> IPS panel</label><label><input name="Touchscreen" type="checkbox"> Touchscreen</label></div>
+<button class="primary" type="submit" id="predict" disabled>Estimate price</button></form></div>
+<aside class="panel result"><p class="eyebrow">PREDICTED PRICE</p><output id="price" form="specs" aria-live="polite">—</output><p id="result-note" aria-live="polite">Loading the selected neural network…</p><div id="example-note" hidden>In the notebook’s independent example, the same configuration was listed for <strong>€899.00</strong>.</div><div class="model-id"><strong>Experiment A · Wider neural network</strong><span>49 inputs, 128 and 64 ReLU units, 1 price output</span></div></aside>
+</section>
+<section id="analysis"><p class="eyebrow">EXPLORATORY DATA ANALYSIS</p><h2>Inside the raw dataset</h2><p class="lead">Explore the 1,303 Kaggle listings before cleaning. The prices range from €174 to €6,099, with a median of €977.</p><div class="chart-grid" id="charts"></div>
+<div class="panel cleaning"><h3>How we handled duplicates</h3><div class="steps"><div><strong>1,303 raw listings</strong><p>We matched specifications without the row ID or price and found 51 extra rows.</p></div><div><strong>1,275 distinct offers</strong><p>We removed 28 repeated rows that had the same specifications and price.</p></div><div><strong>1,252 configurations</strong><p>We averaged distinct prices within each of the 23 configurations that still had conflicting prices.</p></div></div></div></section>
+<section id="models"><p class="eyebrow">MODEL PERFORMANCE</p><h2>Why we selected Experiment A</h2><p class="lead">The wider network had the lowest validation MAE among eligible models. The split used 800 training, 201 validation and 251 test configurations. The training split alone supplied the preprocessing statistics.</p>
+<div class="panel comparison"><div class="table-scroll"><table><caption>Model comparison, sorted by validation MAE</caption><thead><tr><th scope="col">Model</th><th scope="col">Validation MAE</th><th scope="col">Test MAE</th><th scope="col">Test R²</th></tr></thead><tbody id="scores"></tbody></table></div><p class="detail">The prolonged run served as an overfitting diagnostic. The selected network reduced test MAE by 19.0% versus Linear Regression. MAE is the average absolute error in euros.</p></div>
+<div class="chart-grid model-grid"><div class="panel chart" id="training"></div><div class="panel experiments"><h3>What changed in each experiment</h3><dl><dt>A · Network width</dt><dd>Increased the hidden layers from 64 and 32 units to 128 and 64.</dd><dt>B · Optimizer</dt><dd>Switched from Adam to SGD at the same learning rate.</dd><dt>C · Target scale</dt><dd>Trained on raw euros instead of dividing prices by 1,000. Metrics use euros for both runs.</dd></dl></div></div>
+</section>
+</main>
+<footer class="wrap"><span>Team 3 · Laptop Price Prediction</span><div><a href="https://github.com/omarwolf28/team3-laptop-price-nn">Project notebook</a><a href="https://www.kaggle.com/datasets/muhammetvarl/laptop-price">Kaggle dataset</a></div></footer>
+</body>
+</html>
+
+
+
